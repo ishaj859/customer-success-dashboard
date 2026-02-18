@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Customer Success Executive Dashboard</title>
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+<style>
+body{
+margin:0;
+font-family:Segoe UI;
+background:
+radial-gradient(circle at 20% 20%, #3b0066, #14002d 60%, #050010);
+color:white;
+}
+
+/* HEADER */
+.header{
+padding:30px;
+font-size:26px;
+font-weight:700;
+background:linear-gradient(90deg,#ff4ecd,#8a2eff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* GRID */
+.container{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:24px;
+padding:0 30px 40px;
+}
+
+/* CARDS */
+.card{
+background:rgba(255,255,255,0.08);
+border:1px solid rgba(255,0,255,0.25);
+backdrop-filter:blur(20px);
+border-radius:20px;
+padding:20px;
+box-shadow:
+0 0 40px rgba(255,0,255,0.25),
+inset 0 0 20px rgba(255,255,255,0.06);
+
+transition:0.25s;
+}
+
+/* POP ON HOVER */
+.card:hover{
+transform:translateY(-10px) scale(1.02);
+box-shadow:
+0 0 80px rgba(255,0,255,0.6),
+inset 0 0 30px rgba(255,255,255,0.1);
+}
+
+/* TITLES */
+.title{
+font-size:18px;
+font-weight:600;
+margin-bottom:4px;
+}
+
+.subtitle{
+font-size:13px;
+opacity:0.7;
+margin-bottom:12px;
+}
+
+/* KPI */
+.kpi{
+font-size:36px;
+font-weight:800;
+background:linear-gradient(90deg,#ff4ecd,#8a2eff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* CHART SIZES */
+.chart{height:260px;}
+.large{grid-column:span 3;height:420px;}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+Customer Success Executive Command Center
+</div>
+
+<div class="container">
+
+<!-- KPI 1 -->
+<div class="card">
+<div class="title">Overall Health Score</div>
+<div class="subtitle">Composite measure of customer success performance</div>
+<div class="kpi">78</div>
+</div>
+
+<!-- KPI 2 -->
+<div class="card">
+<div class="title">Healthy Accounts</div>
+<div class="subtitle">Customers delivering strong realized value</div>
+<div class="kpi">42</div>
+</div>
+
+<!-- KPI 3 -->
+<div class="card">
+<div class="title">Critical Risk Accounts</div>
+<div class="subtitle">Customers likely to churn without intervention</div>
+<div class="kpi">27</div>
+</div>
+
+<!-- ZONE -->
+<div class="card">
+<div class="title">Customer Health Distribution</div>
+<div class="subtitle">Segmentation across Green, Yellow, Red zones</div>
+<div id="zone" class="chart"></div>
+</div>
+
+<!-- ADOPTION -->
+<div class="card">
+<div class="title">Adoption vs Value Realization</div>
+<div class="subtitle">Correlation between usage depth and outcomes</div>
+<div id="scatter" class="chart"></div>
+</div>
+
+<!-- TREND -->
+<div class="card">
+<div class="title">Value Realization Trend</div>
+<div class="subtitle">Growth in customer outcomes over time</div>
+<div id="trend" class="chart"></div>
+</div>
+
+<!-- BUBBLE -->
+<div class="card large">
+<div class="title">Revenue vs Health Risk Map</div>
+<div class="subtitle">Identifies high-value customers at risk</div>
+<div id="bubble" style="height:350px;"></div>
+</div>
+
+</div>
+
+<script>
+
+// DONUT
+Plotly.newPlot('zone',[{
+values:[42,31,27],
+labels:['Green','Yellow','Red'],
+hole:.65,
+type:'pie',
+marker:{colors:['#8a2eff','#ff4ecd','#ff2e78']}
+}],{paper_bgcolor:'transparent',font:{color:'white'}});
+
+// SCATTER
+Plotly.newPlot('scatter',[{
+x:[50,60,70,80,90],
+y:[55,70,68,85,95],
+mode:'markers',
+marker:{size:14,color:'#ff4ecd',line:{color:'#8a2eff',width:3}}
+}],{paper_bgcolor:'transparent',plot_bgcolor:'transparent',font:{color:'white'}});
+
+// TREND
+Plotly.newPlot('trend',[{
+y:[60,65,70,68,75,80,78],
+mode:'lines',
+line:{color:'#ff4ecd',width:4},
+fill:'tozeroy',
+fillcolor:'rgba(255,78,205,0.25)'
+}],{paper_bgcolor:'transparent',plot_bgcolor:'transparent',font:{color:'white'}});
+
+// BUBBLE
+Plotly.newPlot('bubble',[{
+x:[10,20,30,40,50],
+y:[80,65,90,70,95],
+mode:'markers',
+marker:{size:[40,60,50,70,80],color:'#ff4ecd',opacity:0.8,line:{color:'#8a2eff',width:3}}
+}],{paper_bgcolor:'transparent',plot_bgcolor:'transparent',font:{color:'white'}});
+
+</script>
+
+</body>
+</html>
